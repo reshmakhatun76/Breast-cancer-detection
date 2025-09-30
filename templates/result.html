@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result{% endblock %}
+
+{% block content %}
+<div class="card shadow p-4 text-center">
+    <h2 class="text-success">Prediction Result</h2>
+
+    <p><strong>Patient ID:</strong> {{ patient_id }}</p>
+
+    <p><strong>Diagnosis:</strong>
+        {% if prediction == "Malignant" %}
+            <span class="badge bg-danger">{{ prediction }}</span>
+        {% else %}
+            <span class="badge bg-success">{{ prediction }}</span>
+        {% endif %}
+    </p>
+
+    <p><strong>Probability:</strong> {{ probability }}%</p>
+
+    <a href="/" class="btn btn-primary mt-3">🔙 Back to Form</a>
+</div>
+{% endblock %}

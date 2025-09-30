@@ -1,0 +1,76 @@
+
+# Breast Cancer Detection – Flask App
+
+A simple Flask web app that predicts **Malignant** vs **Benign** and shows probability using a Logistic Regression model trained on the Wisconsin Breast Cancer dataset.
+
+## Project Structure
+```
+bc_app/
+├─ app.py
+├─ train_model.py
+├─ data.csv                # your data (copied if you provided it)
+├─ models/
+│  ├─ model.pkl
+│  ├─ scaler.pkl
+│  └─ feature_order.json
+├─ templates/
+│  ├─ base.html
+│  ├─ index.html
+│  └─ result.html
+├─ static/
+│  └─ styles.css
+└─ requirements.txt
+```
+
+## 1) Create and activate a virtual environment
+**Windows (PowerShell)**
+```ps1
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+## 2) Install dependencies
+```bash
+pip install -r requirements.txt
+```
+
+## 3) Train (or re-train) the model
+If you have `data.csv` next to `train_model.py`, run:
+```bash
+python train_model.py
+```
+This generates:
+- `models/model.pkl` – the trained Logistic Regression model
+- `models/scaler.pkl` – the StandardScaler used at training time
+- `models/feature_order.json` – the exact feature order expected by the model
+
+> If you want to use a different CSV, replace `data.csv` with your file and ensure it has columns like `diagnosis`, `radius_mean`, ..., `fractal_dimension_worst`. The script auto-drops `id` and `Unnamed: 32` from features.
+
+## 4) Run the Flask app
+```bash
+python app.py
+```
+Open the app at: http://127.0.0.1:5000
+
+## Notes
+- Enter **all numeric features** exactly as prompted. `id` is optional and is not used in prediction; it's only displayed in the results.
+- Probability shown is for **Malignant (1 = cancerous)**.
+- You can adjust the decision threshold (default 0.5) inside `app.py` if desired.
+```python
+pred = int(proba >= 0.5)
+```
+
+## Troubleshooting
+- If you see an error about missing files in `models/`, run `python train_model.py` again.
+- If imports fail, ensure your virtual environment is active and packages are installed.
+```bash
+pip show flask scikit-learn pandas numpy
+```
+
+Good luck!
